@@ -36,16 +36,19 @@ function ChatInput({ chatMessages, setChatMessages }) {
     }
 
  return(
-    <div className="container input-group input-group-lg mt-4">
-        <input 
+    <div className="d-flex gap-2 p-2 ">
+        <input
             value={inputText}
             onChange={saveInputText}
             onKeyDown={handleKeyDown}
-            type="text" className="form-control rounded" 
-            placeholder="Send a message to Chatbot" />       
-        <button 
+            type="text"
+            className="form-control form-control-lg flex-grow-1 rounded-3"
+            placeholder="Send a message to Chatbot"
+            style={{ minWidth: 0 }}
+        />
+        <button
             onClick={sendMessage}
-            className="btn btn-outline-success ms-3 rounded"
+            className="btn btn-outline-success px-3 ms-3"
         >
             Send
         </button>

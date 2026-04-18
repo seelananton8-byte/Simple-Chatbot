@@ -1,13 +1,9 @@
 import ChatInput from "./components/ChatInput"
 import ChatMessage from "./components/ChatMessage"
-import { useState } from "react"
+import { useEffect, useRef, useState } from "react"
+import './index.css'
 
 function App() {
-  const today = new Date().toLocaleDateString("en-US", {
-    month: "long",
-    day: "numeric"
-  })
-
   const [chatMessages, setChatMessages] = useState([
   {
     id: 1,
@@ -19,28 +15,30 @@ function App() {
     message: 'Hello! How can I help you?',
     sender: 'robot'
   },
-  {
-    id: 3,
-    message: 'Can you get me todays date?',
-    sender: 'user'
-  },
-  {
-    id: 4,
-    message: `Today is ${today}`,
-    sender: 'robot'
-  },
 ])
 
+ const bottomRef = useRef(null);
+
+  useEffect(() => {
+    bottomRef.current?.scrollIntoView({ behavior: "smooth" });
+  }, [chatMessages]);
+
+
   return(
-    <>
-    <ChatInput chatMessages={chatMessages} setChatMessages={setChatMessages} />
-    {chatMessages.map((msg) => (
+    <div className="d-flex flex-column vh-100">
+      <div className="flex-grow-1 overflow-auto p-3 hide-scrollbar">
+        {chatMessages.map((msg) => (
           <ChatMessage
             key={msg.id}
             msg={msg}
           />
-        ))}
-    </>
+         ))}
+          <div ref={bottomRef}></div>
+      </div>
+      <div className="p-3 mb-5">
+        <ChatInput chatMessages={chatMessages} setChatMessages={setChatMessages} />
+      </div>
+    </div>
   )
 }
 export default App
