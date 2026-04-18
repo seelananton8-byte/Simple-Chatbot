@@ -36,7 +36,7 @@ function ChatInput({ chatMessages, setChatMessages }) {
     }
 
  return(
-    <div className="d-flex gap-2 p-2 ">
+    <div className="container d-flex gap-2 p-2 ">
         <input
             value={inputText}
             onChange={saveInputText}

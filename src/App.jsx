@@ -25,7 +25,7 @@ function App() {
 
 
   return(
-    <div className="d-flex flex-column vh-100">
+    <div className="container d-flex flex-column vh-100">
       <div className="flex-grow-1 overflow-auto p-3 hide-scrollbar">
         {chatMessages.map((msg) => (
           <ChatMessage

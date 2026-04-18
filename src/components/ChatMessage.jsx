@@ -35,7 +35,7 @@ function ChatMessage({ msg }) {
   const isRobot = msg?.sender === "robot";
 
   return (
-    <div className="w-100 mt-2 px-2">
+    <div className="container w-100 mt-2 px-2">
       <div className={`d-flex align-items-end ${ isRobot ? "justify-content-start" : "justify-content-end" }`}
       >
         {isRobot && (
